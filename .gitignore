@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project: temporary data files
+data/fake*.csv
+data/live*.csv
