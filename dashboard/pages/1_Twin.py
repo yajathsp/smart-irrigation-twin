@@ -26,10 +26,13 @@ DATA_DIR = ROOT / "data"
 st.set_page_config(page_title="Soil Digital Twin", layout="wide")
 st.title("Soil Behaviour Digital Twin")
 
-# ---------------------------------------------------------------- data source
 st.sidebar.header("Twin settings")
-source = st.sidebar.radio("Data source", ["Synthetic demo", "Real CSV from data/"])
-
+has_csv = any(DATA_DIR.glob("*.csv"))
+source = st.sidebar.radio(
+    "Data source",
+    ["Synthetic demo", "Real CSV from data/"],
+    index=1 if has_csv else 0,
+)
 if source == "Synthetic demo":
     df = model.make_synthetic(hours=14)
     st.warning(
